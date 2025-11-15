@@ -1,65 +1,175 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Section } from "@/components/ui/section";
+import { Tag } from "@/components/ui/tag";
+
+const featuredProjects = [
+  {
+    title: "FACTool // Tiny Archives",
+    label: "Project",
+    tags: ["Django", "React", "Archives"],
+    description:
+      "Standards-based tooling for EAD compliant finding aids with PDF/HTML exports and smoother onboarding.",
+    href: "/projects",
+  },
+  {
+    title: "Event Check-In Platform",
+    label: "Project",
+    tags: ["Next.js", "QR automation", "GCP"],
+    description:
+      "Self-registration + QR workflows that moved 400 attendees through the lobby 70% faster.",
+    href: "/projects",
+  },
+  {
+    title: "Rarity.AI Lab",
+    label: "Project",
+    tags: ["AI", "Docker", "Ethers.js"],
+    description:
+      "LLM assisted NFT creation blending Gemini visuals, Groq prompt refinement, and MetaMask transactions.",
+    href: "/projects",
+  },
+];
+
+const blogPosts = [
+  {
+    title: "Scaling MedAI on Chameleon Cloud",
+    date: "Nov 2024",
+    summary: "Notes on MLflow, FastAPI, and GitHub Actions powering chest X ray diagnostics.",
+  },
+  {
+    title: "Event Ops in 300 Lines of Next.js",
+    date: "Aug 2024",
+    summary: "QR driven check in, GCP automation, and trimming lobby chaos by two thirds.",
+  },
+  {
+    title: "Designing FACTool Onboarding",
+    date: "Jun 2025",
+    summary: "PostgreSQL migrations, better metadata imports, and archivist friendly UX.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="space-y-10">
+      <section className="grid gap-10 rounded-[var(--radius-card)] border border-border bg-surface p-10 shadow-sm md:grid-cols-2">
+        <div className="space-y-6">
+          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.5em] text-muted">
+            Episode 01 -- Intro
           </p>
+          <div className="space-y-4">
+            <h1 className="text-4xl font-semibold text-ink md:text-5xl">
+              Shabad Vaswani -- engineering calm, anime-infused software.
+            </h1>
+            <p className="text-base text-muted">
+              NYU Computer Engineering grad student working across React/Next.js, AI tooling, and
+              DevOps automation to help teams ship faster.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <Button size="lg" href="/projects">
+              View projects
+            </Button>
+            <Button variant="secondary" size="lg" href="/about">
+              About me
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="relative flex items-center justify-center">
+          <div className="relative flex aspect-square w-full max-w-md items-center justify-center overflow-hidden rounded-[48px] bg-gradient-to-br from-[#08090d] via-[#0f1119] to-[#1f222c] shadow-[0_40px_70px_rgba(0,0,0,0.45)]">
+            <div className="absolute inset-6 rounded-[32px] border border-white/10" />
+            <div className="absolute inset-12 rounded-[28px] border border-white/5" />
+            <div className="space-y-2 text-center text-white/80">
+              <p className="text-xs uppercase tracking-[0.4em] text-white/60">Level 23</p>
+              <h2 className="text-2xl font-semibold">Still leveling up.</h2>
+              <p className="text-sm text-white/70">
+                Backend tactician, frontend stylist, automation nerd.
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <Section
+        id="featured"
+        eyebrow="Episode 02 -- Featured Episodes"
+        title="Selected projects"
+        subtitle="Recent experiments and shipped work worth exploring."
+      >
+        <div className="space-y-6">
+          {featuredProjects.map((project) => (
+            <article
+              key={project.title}
+              className="space-y-3 rounded-[24px] border border-white/10 bg-gradient-to-br from-[#08090d] via-[#0f1015] to-[#1b1c22] p-6 shadow-[0_40px_70px_rgba(0,0,0,0.5)]"
+            >
+              <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.35em] text-muted/80">
+                <span className="rounded-full bg-white/5 px-3 py-1 text-[0.6rem] font-semibold text-white">
+                  {project.label}
+                </span>
+                <span className="text-[0.6rem] text-muted/70">{project.title}</span>
+              </div>
+              <h3 className="text-2xl font-semibold text-white">{project.title}</h3>
+              <p className="text-sm text-muted/80">{project.description}</p>
+              <div className="flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <Tag key={tag} variant="outline" size="sm">
+                    {tag}
+                  </Tag>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Button variant="primary" size="sm" href={project.href}>
+                  View project
+                </Button>
+                <Button variant="secondary" size="sm" href={project.href}>
+                  Live link
+                </Button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section
+        id="about"
+        eyebrow="Episode 03 -- About"
+        title="About Shabad"
+        subtitle="Currently building FACTool at Tiny Archives, previously automating ops at Arrow Company and through freelance AI work."
+      >
+        <div className="space-y-4">
+          <p className="text-base text-muted">
+            I have delivered archival tooling, event check-in platforms, NFT labs, and ML pipelines.
+            My stack spans Python, TypeScript, React/Next.js, FastAPI, Docker, and GCP. Outside
+            client work I explore anime-inspired UI motifs and leveling systems for apps.
+          </p>
+          <Button variant="primary" size="md" href="/about">
+            Read my story
+          </Button>
+        </div>
+      </Section>
+
+      <Section
+        id="blog"
+        eyebrow="Episode 04 -- Latest Log Entries"
+        title="Latest articles"
+        subtitle="Notes on ML, automation, and where design meets engineering."
+      >
+        <div className="grid gap-6 md:grid-cols-3">
+          {blogPosts.map((post) => (
+            <article
+              key={post.title}
+              className="space-y-3 rounded-2xl border border-white/10 bg-gradient-to-br from-[#08090d] via-[#10121a] to-[#1c1f2a] p-5 shadow-[0_35px_60px_rgba(0,0,0,0.35)]"
+            >
+              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-muted/80">
+                {post.date}
+              </p>
+              <h3 className="text-lg font-semibold text-white">{post.title}</h3>
+              <p className="text-sm text-white/80">{post.summary}</p>
+              <Button variant="subtle" size="sm" href="/blog">
+                Read entry
+              </Button>
+            </article>
+          ))}
+        </div>
+      </Section>
     </div>
   );
 }
