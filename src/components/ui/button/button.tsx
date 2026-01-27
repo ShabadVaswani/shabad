@@ -20,11 +20,11 @@ const baseClasses =
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "transform bg-[linear-gradient(90deg,#F3F4FF_0%,#DDEBFF_100%)] !text-[#020617] hover:!text-[#020617] active:!text-[#020617] visited:!text-[#020617] border border-white/35 shadow-[0_0_12px_rgba(224,242,255,0.22)] hover:-translate-y-[1px] hover:shadow-[0_0_16px_rgba(224,242,255,0.3)] active:translate-y-0 active:scale-[0.97]",
+    "transform bg-[linear-gradient(90deg,#F3F4FF_0%,#DDEBFF_100%)] !text-[#020617] hover:!text-[#020617] active:!text-[#020617] visited:!text-[#020617] border border-white/35 shadow-[0_0_12px_rgba(224,242,255,0.22)] hover:-translate-y-[1px] hover:shadow-[0_0_16px_rgba(224,242,255,0.3)] active:translate-y-0 active:scale-[0.97] dark:bg-white dark:!text-black dark:hover:!text-black dark:active:!text-black dark:visited:!text-black dark:hover:bg-gray-200 dark:border-gray-300",
   secondary:
-    "transform border border-[#4B5563] bg-[#050816] text-[#E5E7EB] shadow-[0_0_8px_rgba(15,23,42,0.7)] hover:-translate-y-[1px] hover:shadow-[0_0_12px_rgba(15,23,42,0.9)] active:translate-y-0 active:scale-[0.97]",
+    "transform border border-[#4B5563] bg-[#050816] !text-white hover:!text-white active:!text-white visited:!text-white shadow-[0_0_8px_rgba(15,23,42,0.7)] hover:-translate-y-[1px] hover:shadow-[0_0_12px_rgba(15,23,42,0.9)] active:translate-y-0 active:scale-[0.97] dark:border-gray-700 dark:!text-white dark:hover:!text-white dark:active:!text-white dark:visited:!text-white dark:hover:bg-white/10",
   subtle:
-    "rounded-none bg-transparent px-0 py-0 text-[11px] font-medium uppercase tracking-[0.14em] text-[#9CA3AF] hover:text-[#E5E7EB] hover:underline underline-offset-4 transition-colors duration-150",
+    "rounded-none bg-transparent px-0 py-0 text-[11px] font-medium uppercase tracking-[0.14em] text-[#9CA3AF] hover:text-[#E5E7EB] hover:underline underline-offset-4 transition-colors duration-150 dark:text-gray-400 dark:hover:text-gray-200",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
