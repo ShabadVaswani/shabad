@@ -50,37 +50,34 @@ const blogPosts = [
 export default function Home() {
   return (
     <div className="space-y-10">
-      <section className="grid gap-10 rounded-[var(--radius-card)] border border-border bg-surface p-10 shadow-sm md:grid-cols-2">
+      <section className="grid gap-10 rounded-[var(--radius-card)] border border-border bg-surface p-10 shadow-sm md:grid-cols-2 dark:bg-[#111111] dark:border-gray-800">
         <div className="space-y-6">
-          <p className="text-[0.65rem] font-semibold uppercase tracking-[0.5em] text-muted">
-            Episode 01 -- Intro
-          </p>
           <div className="space-y-4">
-            <h1 className="text-4xl font-semibold text-ink md:text-5xl">
-              Shabad Vaswani -- engineering calm, anime-infused software.
+            <h1 className="text-4xl font-semibold text-ink md:text-5xl dark:text-white">
+              Shabad Vaswani<br />engineering calm software.
             </h1>
-            <p className="text-base text-muted">
+            <p className="text-base text-muted dark:text-gray-400">
               NYU Computer Engineering grad student working across React/Next.js, AI tooling, and
               DevOps automation to help teams ship faster.
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
-            <Button size="lg" href="/projects">
+            <Button variant="secondary" size="lg" href="/projects">
               View projects
             </Button>
-            <Button variant="secondary" size="lg" href="/about">
+            <Button size="lg" href="/about">
               About me
             </Button>
           </div>
         </div>
         <div className="relative flex items-center justify-center">
-          <div className="relative flex aspect-square w-full max-w-md items-center justify-center overflow-hidden rounded-[48px] bg-gradient-to-br from-[#08090d] via-[#0f1119] to-[#1f222c] shadow-[0_40px_70px_rgba(0,0,0,0.45)]">
+          <div className="relative flex aspect-square w-full max-w-md items-center justify-center overflow-hidden rounded-[48px] bg-gradient-to-br from-[#08090d] via-[#0f1119] to-[#1f222c] shadow-[0_40px_70px_rgba(0,0,0,0.45)] dark:border dark:border-gray-800 dark:bg-black">
             <div className="absolute inset-6 rounded-[32px] border border-white/10" />
             <div className="absolute inset-12 rounded-[28px] border border-white/5" />
             <div className="space-y-2 text-center text-white/80">
               <p className="text-xs uppercase tracking-[0.4em] text-white/60">Level 23</p>
               <h2 className="text-2xl font-semibold">Still leveling up.</h2>
-              <p className="text-sm text-white/70">
+              <p className="text-sm" style={{ color: '#E0E0E0' }}>
                 Backend tactician, frontend stylist, automation nerd.
               </p>
             </div>
@@ -93,12 +90,13 @@ export default function Home() {
         eyebrow="Episode 02 -- Featured Episodes"
         title="Selected projects"
         subtitle="Recent experiments and shipped work worth exploring."
+        className="dark:text-gray-400"
       >
         <div className="space-y-6">
           {featuredProjects.map((project) => (
             <article
               key={project.title}
-              className="space-y-3 rounded-[24px] border border-white/10 bg-gradient-to-br from-[#08090d] via-[#0f1015] to-[#1b1c22] p-6 shadow-[0_40px_70px_rgba(0,0,0,0.5)]"
+              className="space-y-3 rounded-[24px] border border-white/10 bg-gradient-to-br from-[#08090d] via-[#0f1015] to-[#1b1c22] p-6 shadow-[0_40px_70px_rgba(0,0,0,0.5)] dark:border-gray-800 dark:bg-black"
             >
               <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.35em] text-muted/80">
                 <span className="rounded-full bg-white/5 px-3 py-1 text-[0.6rem] font-semibold text-white">
@@ -133,12 +131,13 @@ export default function Home() {
         eyebrow="Episode 03 -- About"
         title="About Shabad"
         subtitle="Currently building FACTool at Tiny Archives, previously automating ops at Arrow Company and through freelance AI work."
+        className="dark:text-gray-400"
       >
         <div className="space-y-4">
-          <p className="text-base text-muted">
+          <p className="text-base text-muted dark:text-gray-400">
             I have delivered archival tooling, event check-in platforms, NFT labs, and ML pipelines.
             My stack spans Python, TypeScript, React/Next.js, FastAPI, Docker, and GCP. Outside
-            client work I explore anime-inspired UI motifs and leveling systems for apps.
+            client work I explore  UI motifs and leveling systems for apps.
           </p>
           <Button variant="primary" size="md" href="/about">
             Read my story
@@ -151,18 +150,19 @@ export default function Home() {
         eyebrow="Episode 04 -- Latest Log Entries"
         title="Latest articles"
         subtitle="Notes on ML, automation, and where design meets engineering."
+        className="dark:text-gray-400"
       >
         <div className="grid gap-6 md:grid-cols-3">
           {blogPosts.map((post) => (
             <article
               key={post.title}
-              className="space-y-3 rounded-2xl border border-white/10 bg-gradient-to-br from-[#08090d] via-[#10121a] to-[#1c1f2a] p-5 shadow-[0_35px_60px_rgba(0,0,0,0.35)]"
+              className="space-y-3 rounded-2xl border border-white/10 bg-gradient-to-br from-[#08090d] via-[#10121a] to-[#1c1f2a] p-5 shadow-[0_35px_60px_rgba(0,0,0,0.35)] dark:border-gray-800 dark:bg-black"
             >
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.35em] text-muted/80">
                 {post.date}
               </p>
               <h3 className="text-lg font-semibold text-white">{post.title}</h3>
-              <p className="text-sm text-white/80">{post.summary}</p>
+              <p className="text-sm text-white/80 dark:text-[#E0E0E0]">{post.summary}</p>
               <Button variant="subtle" size="sm" href="/blog">
                 Read entry
               </Button>

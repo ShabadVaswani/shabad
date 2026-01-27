@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${jetBrains.variable} bg-canvas text-ink antialiased`}
+        className={`${inter.variable} ${jetBrains.variable} bg-canvas text-ink antialiased selection:bg-gray-900 selection:text-white dark:selection:bg-gray-200 dark:selection:text-gray-900`}
       >
         <Layout>{children}</Layout>
       </body>
