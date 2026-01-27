@@ -1,1 +1,16 @@
-export const tokens = {\n  radius: {\n    base: '1.25rem',\n    pill: '999px',\n  },\n  spacing: {\n    xs: '0.5rem',\n    sm: '0.75rem',\n    md: '1.5rem',\n    lg: '2.5rem',\n  },\n  shadow: {\n    base: '0 18px 55px rgba(15, 23, 42, 0.07)',\n    glow: '0 0 30px rgba(110, 64, 255, 0.35)',\n  },\n  transition: {\n    fast: '150ms ease-out',\n    base: '220ms cubic-bezier(0.4,0,0.2,1)',\n  },\n  colors: {\n    primary: '#8B5CF6',\n    accent: '#06B6D4',\n    ink: '#0f172a',\n    muted: '#6b7280',\n  },\n};
+export const tokens = {
+  radius: {
+    base: '1.25rem',
+    pill: '999px',
+  },
+  spacing: {
+    xs: '0.5rem',
+    sm: '0.75rem',
+    md: '1.5rem',
+    lg: '2.5rem',
+  },
+  shadow: {
+    base: '0 18px 55px rgba(15, 23, 42, 0.07)',
+    glow: '0 0 30px rgba(110, 64, 255, 0.35)',
+  }
+};
