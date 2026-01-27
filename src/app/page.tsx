@@ -105,7 +105,7 @@ export default function Home() {
                 <span className="text-[0.6rem] text-muted/70">{project.title}</span>
               </div>
               <h3 className="text-2xl font-semibold text-white">{project.title}</h3>
-              <p className="text-sm text-muted/80">{project.description}</p>
+              <p className="text-sm text-white/80">{project.description}</p>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <Tag key={tag} variant="outline" size="sm">
