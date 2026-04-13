@@ -80,11 +80,11 @@ export function Button({
     variantClasses[variant],
     sizeClasses[size],
     fullWidth && "w-full",
-    isDisabled && "opacity-50 pointer-events-none",
+    isDisabled && "opacity-50 cursor-not-allowed",
     className,
   );
 
-  if (href) {
+  if (href && !isDisabled) {
     return (
       <Link
         href={href}

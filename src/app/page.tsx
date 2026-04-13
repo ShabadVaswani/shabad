@@ -1,31 +1,35 @@
 import { Button } from "@/components/ui/button";
 import { Section } from "@/components/ui/section";
 import { Tag } from "@/components/ui/tag";
+import { Tooltip } from "@/components/ui/tooltip";
 
 const featuredProjects = [
   {
     title: "FACTool // Tiny Archives",
     label: "Project",
-    tags: ["Django", "React", "Archives"],
+    tags: ["Django", "React", "Archives", "Collaboration"],
     description:
       "Standards-based tooling for EAD compliant finding aids with PDF/HTML exports and smoother onboarding.",
-    href: "/projects",
+    href: "",
+    liveLink: "https://tinyarchives.com/",
   },
   {
     title: "Event Check-In Platform",
     label: "Project",
-    tags: ["Next.js", "QR automation", "GCP"],
+    tags: ["Next.js", "QR automation", "GCP", "Collaboration"],
     description:
       "Self-registration + QR workflows that moved 400 attendees through the lobby 70% faster.",
-    href: "/projects",
+    href: "https://github.com/Akhil-Raj/gita-life-website",
+    liveLink: "https://www.gitalifenyc.com/events",
   },
   {
     title: "Rarity.AI Lab",
     label: "Project",
-    tags: ["AI", "Docker", "Ethers.js"],
+    tags: ["AI", "Docker", "Ethers.js", "Collaboration"],
     description:
       "LLM assisted NFT creation blending Gemini visuals, Groq prompt refinement, and MetaMask transactions.",
-    href: "/projects",
+    href: "https://github.com/Shrey12202/Rarity-AI",
+    liveLink: "",
   },
 ];
 
@@ -62,10 +66,10 @@ export default function Home() {
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
-            <Button variant="secondary" size="lg" href="/projects">
+            <Button variant="secondary" size="lg" href="#featured">
               View projects
             </Button>
-            <Button size="lg" href="/about">
+            <Button size="lg" href="#about">
               About me
             </Button>
           </div>
@@ -114,12 +118,28 @@ export default function Home() {
                 ))}
               </div>
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Button variant="primary" size="sm" href={project.href}>
-                  View project
-                </Button>
-                <Button variant="secondary" size="sm" href={project.href}>
-                  Live link
-                </Button>
+                {!project.href ? (
+                  <Tooltip text="Project code not available to view">
+                    <Button variant="primary" size="sm" disabled>
+                      View project
+                    </Button>
+                  </Tooltip>
+                ) : (
+                  <Button variant="primary" size="sm" href={project.href}>
+                    View project
+                  </Button>
+                )}
+                {!project.liveLink ? (
+                  <Tooltip text="Live link not available">
+                    <Button variant="secondary" size="sm" disabled>
+                      Live link
+                    </Button>
+                  </Tooltip>
+                ) : (
+                  <Button variant="secondary" size="sm" href={project.liveLink}>
+                    Live link
+                  </Button>
+                )}
               </div>
             </article>
           ))}
@@ -130,7 +150,7 @@ export default function Home() {
         id="about"
         eyebrow="Episode 03 -- About"
         title="About Shabad"
-        subtitle="Currently building FACTool at Tiny Archives, previously automating ops at Arrow Company and through freelance AI work."
+        subtitle="I build backend systems, frontend interfaces, and automation pipelines that help teams move faster."
         className="dark:text-gray-400"
       >
         <div className="space-y-4">
@@ -145,7 +165,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section
+      {/* <Section
         id="blog"
         eyebrow="Episode 04 -- Latest Log Entries"
         title="Latest articles"
@@ -169,7 +189,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-      </Section>
+      </Section> */}
     </div>
   );
 }
