@@ -1,17 +1,11 @@
 'use client';
 
 import type { PropsWithChildren } from "react";
-import { useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { NAV_ITEMS } from "@/lib/nav.config";
 import { DarkModeToggle } from "@/components/ui/dark-mode-toggle";
 
 const currentYear = new Date().getFullYear();
 
 export function Layout({ children }: PropsWithChildren) {
-  const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const socials = [
     {
       label: "GitHub",
@@ -52,99 +46,16 @@ export function Layout({ children }: PropsWithChildren) {
 
       <header className="sticky top-0 z-20 border-b border-border bg-surface/80 backdrop-blur dark:bg-[#0A0A0A]/80 dark:border-gray-800">
         <div className="mx-auto w-full max-w-5xl px-4 py-4 sm:px-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="rounded-full bg-ink/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.5em] text-surface shadow-sm dark:bg-white dark:text-black">
-                  SV
-                </span>
-                <span className="text-[11px] uppercase tracking-[0.3em] text-muted dark:text-gray-400">
-                  Portfolio
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <DarkModeToggle />
-                <button
-                  type="button"
-                  className="flex h-9 w-10 items-center justify-center rounded-full border border-border text-ink sm:hidden dark:border-gray-700 dark:text-gray-300"
-                  onClick={() => setMobileOpen((prev) => !prev)}
-                  aria-expanded={mobileOpen}
-                  aria-label="Toggle navigation menu"
-                >
-                  <span className="flex flex-col gap-1">
-                    <span className="h-0.5 w-5 rounded-full bg-ink dark:bg-gray-300"></span>
-                    <span className="h-0.5 w-5 rounded-full bg-ink dark:bg-gray-300"></span>
-                    <span className="h-0.5 w-5 rounded-full bg-ink dark:bg-gray-300"></span>
-                  </span>
-                </button>
-              </div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="rounded-full bg-ink/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.5em] text-surface shadow-sm dark:bg-white dark:text-black">
+                SV
+              </span>
+              <span className="text-[11px] uppercase tracking-[0.3em] text-muted dark:text-gray-400">
+                Portfolio
+              </span>
             </div>
-
-            <nav aria-label="Primary" className="hidden w-full sm:block">
-              <ul className="flex flex-wrap justify-center gap-1 px-1 sm:flex-nowrap sm:justify-end sm:gap-2 sm:px-0">
-                {NAV_ITEMS.map((item) => {
-                  const isActive = pathname === item.path;
-
-                  return (
-                    <li key={item.path}>
-                      <Link
-                        href={item.path}
-                        aria-current={isActive ? "page" : undefined}
-                        className="group inline-flex"
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        <span
-                          className={`inline-flex items-center rounded-full px-[1px] py-[1px] transition-all duration-200 ${isActive
-                            ? "bg-gradient-to-r from-purple-500/90 via-fuchsia-400/90 to-cyan-300/90 shadow-[0_0_12px_rgba(59,130,246,0.18)] dark:from-purple-400/80 dark:via-fuchsia-300/80 dark:to-cyan-200/80"
-                            : "group-hover:bg-gradient-to-r group-hover:from-purple-500/30 group-hover:via-fuchsia-400/30 group-hover:to-cyan-300/30 group-hover:shadow-[0_0_10px_rgba(59,130,246,0.15)] dark:group-hover:from-purple-400/20 dark:group-hover:via-fuchsia-300/20 dark:group-hover:to-cyan-200/20"
-                            }`}
-                        >
-                          <span
-                            className={`inline-flex items-center gap-2 rounded-full px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] transition-all duration-200 sm:gap-2.5 sm:px-3 sm:text-[11px] ${isActive
-                              ? "bg-surface text-ink dark:bg-[#0A0A0A] dark:text-white"
-                              : "text-muted/80 group-hover:bg-black/10 group-hover:text-ink dark:text-gray-400 dark:group-hover:bg-white/10 dark:group-hover:text-white"
-                              }`}
-                          >
-                            <span className="text-[10px] tracking-[0.15em] sm:text-[11px]">
-                              {item.label}
-                            </span>
-                          </span>
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
-            <nav
-              aria-label="Mobile navigation"
-              className={`overflow-hidden transition-all duration-300 sm:hidden ${mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-                }`}
-            >
-              <ul className="flex flex-col gap-2 border-t border-border/50 pt-3 dark:border-gray-800">
-                {NAV_ITEMS.map((item) => {
-                  const isActive = pathname === item.path;
-
-                  return (
-                    <li key={`mobile-${item.path}`}>
-                      <Link
-                        href={item.path}
-                        aria-current={isActive ? "page" : undefined}
-                        className={`flex items-center justify-center rounded-2xl border px-4 py-3 text-sm font-semibold uppercase tracking-[0.25em] transition ${isActive
-                          ? "border-ink/40 text-ink dark:border-gray-600 dark:text-white"
-                          : "border-transparent text-muted hover:border-border hover:text-ink dark:text-gray-400 dark:hover:border-gray-700 dark:hover:text-white"
-                          }`}
-                        onClick={() => setMobileOpen(false)}
-                      >
-                        <span className="text-sm tracking-[0.15em]">
-                          {item.label}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </nav>
+            <DarkModeToggle />
           </div>
         </div>
       </header>

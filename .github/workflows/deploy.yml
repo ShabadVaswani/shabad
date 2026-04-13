@@ -2,7 +2,7 @@ name: Deploy Next.js Site
 
 on:
   push:
-    branches: ["main"]
+    branches: ["production"]
   workflow_dispatch:
 
 permissions:

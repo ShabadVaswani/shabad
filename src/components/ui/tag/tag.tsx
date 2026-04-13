@@ -15,7 +15,7 @@ function classNames(...classes: Array<string | false | null | undefined>) {
 
 const variantClasses: Record<TagVariant, string> = {
   solid: "bg-ink text-surface",
-  outline: "border border-ink/30 text-ink",
+  outline: "border border-white/30 text-[#E0E0E0]",
   soft: "bg-black/5 text-ink/80",
 };
 
