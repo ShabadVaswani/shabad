@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Redirecting…</title>
+    <script>
+      var target = new URL("https://shabad.sbs");
+      target.pathname = location.pathname;
+      target.search = location.search;
+      target.hash = location.hash;
+      location.replace(target.toString());
+    </script>
+  </head>
+  <body>
+    <p>
+      My portfolio has moved to
+      <a href="https://shabad.sbs/">shabad.sbs</a>.
+    </p>
+  </body>
+</html>
